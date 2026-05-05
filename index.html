@@ -1,0 +1,365 @@
+html
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>AT Yakuniy nazorat | Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #f0f4f9;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 20px 12px 45px;
+            color: #1e2a3e;
+        }
+
+        .test-container {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0066cc, #003d66);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .header p {
+            color: #2c3e66;
+            font-size: 0.85rem;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 28px;
+            margin-bottom: 22px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            border: 1px solid #e0eef5;
+            transition: 0.1s;
+        }
+
+        .question-text {
+            padding: 20px 18px 10px 18px;
+            font-weight: 620;
+            font-size: 1rem;
+            line-height: 1.45;
+            background: #ffffff;
+            border-left: 5px solid #2c7da0;
+            margin: 12px 14px 0 14px;
+            border-radius: 20px;
+            background: #fefefe;
+        }
+
+        .answers-list {
+            padding: 8px 14px 18px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .answer-item {
+            background: #f9fbfd;
+            border-radius: 60px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            border: 1px solid #deeaf2;
+            transition: 0.1s;
+        }
+        .answer-item:hover {
+            background: #eef3fa;
+        }
+
+        .answer-item input {
+            width: 20px;
+            height: 20px;
+            accent-color: #2c7da0;
+            flex-shrink: 0;
+            cursor: pointer;
+            margin: 0;
+        }
+        .answer-text {
+            font-size: 0.94rem;
+            line-height: 1.38;
+            color: #1f2d3d;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        /* to‘g‘ri va xato ranglar */
+        .answer-item.correct-highlight {
+            background: #dff0e4;
+            border-color: #2b9348;
+            box-shadow: 0 0 0 1px #2b9348;
+        }
+        .answer-item.wrong-highlight {
+            background: #ffe3df;
+            border-color: #e63946;
+            box-shadow: 0 0 0 1px #e63946;
+        }
+
+        .action-area {
+            padding: 4px 18px 20px 18px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .check-btn {
+            background: #1e4668;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .check-btn:active {
+            transform: scale(0.96);
+            background: #0c2c48;
+        }
+
+        .stats-panel {
+            background: white;
+            border-radius: 48px;
+            padding: 14px 22px;
+            margin-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.04);
+            border: 1px solid #cbdde6;
+        }
+        .score-box {
+            background: #eef3fa;
+            padding: 8px 18px;
+            border-radius: 36px;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .score-box span {
+            color: #0066cc;
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+        .reset-btn {
+            background: none;
+            border: 1px solid #b9cfdf;
+            padding: 8px 22px;
+            border-radius: 36px;
+            font-weight: 500;
+            color: #2c5a7a;
+            cursor: pointer;
+        }
+        .reset-btn:active {
+            background: #e2edf5;
+        }
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #7f8c8d;
+            margin-top: 28px;
+        }
+        @media (max-width: 550px) {
+            .question-text {
+                font-size: 0.92rem;
+                padding: 16px 12px 6px;
+            }
+            .answer-text {
+                font-size: 0.87rem;
+            }
+            .answer-item {
+                padding: 10px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="test-container">
+    <div class="header">
+        <h1>📘 Axborot texnologiyalari</h1>
+        <p>2-kurs, 4-semester | Yakuniy nazorat testi</p>
+        <p style="font-size: 0.75rem;">✅ To‘g‘ri javob yashil &nbsp;&nbsp;❌ Noto‘g‘ri javob qizil</p>
+    </div>
+
+    <div id="quiz-root"></div>
+
+    <div class="stats-panel">
+        <div class="score-box">📊 Natija: <span id="correctCount">0</span> / <span id="totalCount">0</span></div>
+        <button class="reset-btn" id="resetTest">🔄 Yangilash</button>
+    </div>
+    <footer>Har bir savolga javob tanlang va "Tekshirish" tugmasini bosing.</footer>
+</div>
+
+<script>
+    // ======================= SIZNING TO‘LIQ TEST SAVOLLARINGIZ =====================
+    // Barcha savollar – '(*)' belgisi olib tashlanadi va 'correct' maydoniga toza javob saqlanadi.
+    const rawQuestions = [
+        { text: "Qaysi sohalarda sun’iy intellekt tizimlari keskin rivojlandi?", correctRaw: "San’at va madaniyat (*)", optionsRaw: ["Faqat transport va logistika", "San’at va madaniyat (*)", "Faqat qishloq xo‘jaligi", "Faqat sport"] },
+        { text: "Matn yaratish uchun qaysi sun’iy intellekt vositasi misol sifatida keltirilgan?", correctRaw: "ChatGPT (*)", optionsRaw: ["MidJourney", "Adobe Sensei", "ChatGPT (*)", "AIVA"] },
+        { text: "Tasvir yaratish uchun qaysi ikki vosita asosan ko‘rsatilgan?", correctRaw: "MidJourney va Adobe Sensei (*)", optionsRaw: ["ChatGPT va AIVA", "MidJourney va Adobe Sensei (*)", "Blender va Unity", "Sonantic va Spark AR"] },
+        { text: "ChatGPT yordamida teatr spektakli uchun nima yaratish mumkin?", correctRaw: "Skript va dialoglar (*)", optionsRaw: ["3D modellar", "Musiqa partiturasi", "Skript va dialoglar (*)", "Video effektlar"] },
+        { text: "MidJourney’da tasvir yaratish uchun foydalanuvchi nima kiritishi kerak?", correctRaw: "Matn tavsifi (so‘rov) (*)", optionsRaw: ["Ovozli buyruq", "Matn tavsifi (so‘rov) (*)", "Excel jadvali", "Barcode"] },
+        { text: "Adobe Sensei qaysi dasturlarga integratsiyalangan?", correctRaw: "Photoshop va Illustrator (*)", optionsRaw: ["Microsoft Word va Excel", "Photoshop va Illustrator (*)", "Google Chrome va Firefox", "AIVA va Sonantic"] },
+        { text: "AIVA qanday sohada qo‘llaniladi?", correctRaw: "Musiqa yaratish (*)", optionsRaw: ["Matn yozish", "Tasvir tahrirlash", "Musiqa yaratish (*)", "3D modellashtirish"] },
+        { text: "Qaysi vosita ovoz sifatini yaxshilash uchun DeNoise va Auto-Leveling xususiyatlariga ega?", correctRaw: "Adobe Audition (*)", optionsRaw: ["ChatGPT", "MidJourney", "Adobe Audition (*)", "Blender"] },
+        { text: "3D modellashtirish va animatsiyada qaysi dastur sun’iy intellekt yordamida harakatni kuzatish imkonini beradi?", correctRaw: "Adobe After Effects (*)", optionsRaw: ["Microsoft Paint", "Adobe After Effects (*)", "AIVA", "Sonantic"] },
+        { text: "Sun’iy intellekt yordamida virtual san’at galereyalari yaratish uchun qaysi platformalar ishlatiladi?", correctRaw: "Unity yoki Unreal Engine (*)", optionsRaw: ["ChatGPT va MidJourney", "Unity yoki Unreal Engine (*)", "Adobe Sensei va AIVA", "Faqat Photoshop"] },
+        { text: "San’at va madaniyatda sun’iy intellektdan foydalanishdagi asosiy axloqiy masalalardan biri qaysi?", correctRaw: "Mualliflik huquqi va egalik huquqi (*)", optionsRaw: ["Internet tezligi", "Mualliflik huquqi va egalik huquqi (*)", "Kompyuterning rangi", "Elektr energiyasi sarfi"] },
+        { text: "Matnga ko‘ra, sun’iy intellekt inson ijodiga qanday munosabatda bo‘lishi kerak?", correctRaw: "Inson ijodkorlariga yordam beruvchi hamkor sifatida (*)", optionsRaw: ["Inson o‘rnini to‘liq bosishi kerak", "Inson ijodkorlariga yordam beruvchi hamkor sifatida (*)", "Inson ijodini butunlay bekor qilishi kerak", "Faqat matematik hisoblar uchun ishlatilishi kerak"] },
+        { text: "Qaysi vosita ovozli dizayn va belgilar ovozlarini yaratish uchun ishlatiladi?", correctRaw: "Sonantic (*)", optionsRaw: ["MidJourney", "Sonantic (*)", "ChatGPT", "Blender"] },
+        { text: "Blender’da sun’iy intellekt qanday animatsiya jarayonida yordam beradi?", correctRaw: "Protsessual animatsiya va tabiiy harakatni hisoblashda (*)", optionsRaw: ["Matn yozishda", "Protsessual animatsiya va tabiiy harakatni hisoblashda (*)", "Rang tanlashda", "Ovoz yozishda"] },
+        { text: "Xulosaga ko‘ra, sun’iy intellekt san’at va madaniyat sohasiga qanday ta’sir ko‘rsatmoqda?", correctRaw: "An’anaviy badiiy jarayonlarni o‘zgartirib, ifodaning yangi shakllarini yaratmoqda (*)", optionsRaw: ["Hech qanday ta’siri yo‘q", "Faqat muammolarni keltirib chiqarmoqda", "An’anaviy badiiy jarayonlarni o‘zgartirib, ifodaning yangi shakllarini yaratmoqda (*)", "Faqat rasmiy hujjatlarni tayyorlamoqda"] },
+        { text: "Kompyuter grafikasi asosan nimani o‘z ichiga oladi?", correctRaw: "Tasvirlarni yaratish, manipulyatsiya qilish va tasvirlash (*)", optionsRaw: ["Faqat matn yozish", "Tasvirlarni yaratish, manipulyatsiya qilish va tasvirlash (*)", "Musiqa yaratish", "Faqat ma’lumotlar bazasini boshqarish"] },
+        { text: "Quyidagilardan qaysi biri kompyuter grafikasi qo‘llaniladigan sohalardan emas?", correctRaw: "Pazandachilik (*)", optionsRaw: ["Kino va video o‘yinlar", "Arxitektura", "Pazandachilik (*)", "Ilmiy vizualizatsiya"] },
+    ];
+
+    // Tozalash funksiyasi: (*) belgisini olib tashlash
+    function cleanString(str) {
+        if (!str) return "";
+        return str.replace(/\s*\(\*\)\s*$/, '').trim();
+    }
+
+    // Tayyorlangan test array
+    const tests = rawQuestions.map(q => {
+        const cleanOptions = q.optionsRaw.map(opt => cleanString(opt));
+        const correctAnswer = cleanString(q.correctRaw);
+        return {
+            text: q.text,
+            correct: correctAnswer,
+            options: cleanOptions
+        };
+    });
+
+    // State
+    let userSelections = new Array(tests.length).fill(null);
+    let submittedStatus = new Array(tests.length).fill(false);
+    let answerStatus = new Array(tests.length).fill(false);
+
+    function escapeHtml(str) {
+        if(!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function renderQuiz() {
+        const root = document.getElementById('quiz-root');
+        if(!root) return;
+        let html = '';
+        for(let i = 0; i < tests.length; i++) {
+            const q = tests[i];
+            const selected = userSelections[i];
+            const isSubmitted = submittedStatus[i];
+            html += `<div class="question-card" data-qidx="${i}">
+                        <div class="question-text">${i+1}. ${escapeHtml(q.text)}</div>
+                        <div class="answers-list" id="answers-${i}">`;
+            for(let opt of q.options) {
+                let classNames = "answer-item";
+                let checkedAttr = (selected === opt) ? 'checked' : '';
+                if(isSubmitted) {
+                    if(opt === q.correct) {
+                        classNames += " correct-highlight";
+                    } else if(selected === opt && selected !== q.correct) {
+                        classNames += " wrong-highlight";
+                    }
+                }
+                html += `<label class="${classNames}">
+                            <input type="radio" name="q${i}" value="${escapeHtml(opt)}" ${checkedAttr} data-qidx="${i}" data-ans="${escapeHtml(opt)}">
+                            <span class="answer-text">${escapeHtml(opt)}</span>
+                         </label>`;
+            }
+            html += `</div><div class="action-area"><button class="check-btn" data-check="${i}">✔ Tekshirish</button></div></div>`;
+        }
+        root.innerHTML = html;
+        attachEvents();
+        updateStats();
+    }
+
+    function attachEvents() {
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.removeEventListener('change', radioHandler);
+            radio.addEventListener('change', radioHandler);
+        });
+        document.querySelectorAll('.check-btn').forEach(btn => {
+            btn.removeEventListener('click', checkHandler);
+            btn.addEventListener('click', checkHandler);
+        });
+    }
+
+    function radioHandler(e) {
+        const radio = e.target;
+        const idx = parseInt(radio.getAttribute('data-qidx'));
+        const ans = radio.getAttribute('data-ans');
+        if(isNaN(idx)) return;
+        if(submittedStatus[idx]) {
+            submittedStatus[idx] = false;
+            answerStatus[idx] = false;
+        }
+        userSelections[idx] = ans;
+        renderQuiz();
+    }
+
+    function checkHandler(e) {
+        const btn = e.currentTarget;
+        const idx = parseInt(btn.getAttribute('data-check'));
+        if(isNaN(idx)) return;
+        const selected = userSelections[idx];
+        if(!selected) {
+            alert("Iltimos, javobni tanlang!");
+            return;
+        }
+        const isCorrect = (selected === tests[idx].correct);
+        answerStatus[idx] = isCorrect;
+        submittedStatus[idx] = true;
+        renderQuiz();
+    }
+
+    function updateStats() {
+        let correctCount = 0;
+        for(let i=0; i<tests.length; i++) {
+            if(submittedStatus[i] && answerStatus[i]) correctCount++;
+        }
+        document.getElementById('correctCount').innerText = correctCount;
+        document.getElementById('totalCount').innerText = tests.length;
+    }
+
+    function resetAll() {
+        userSelections = new Array(tests.length).fill(null);
+        submittedStatus = new Array(tests.length).fill(false);
+        answerStatus = new Array(tests.length).fill(false);
+        renderQuiz();
+    }
+
+    document.getElementById('resetTest').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
+```
